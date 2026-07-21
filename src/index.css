@@ -1,0 +1,203 @@
+@import '@fontsource/bebas-neue/400.css';
+@import '@fontsource-variable/manrope';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 195 20% 4%;
+    --foreground: 169 18% 94%;
+    --card: 196 15% 12%;
+    --card-foreground: 169 18% 94%;
+    --popover: 197 14% 9%;
+    --popover-foreground: 169 18% 94%;
+    --primary: 172 84% 37%;
+    --primary-foreground: 186 38% 5%;
+    --secondary: 197 14% 9%;
+    --secondary-foreground: 169 18% 94%;
+    --muted: 197 14% 9%;
+    --muted-foreground: 185 8% 62%;
+    --accent: 172 84% 37%;
+    --accent-foreground: 186 38% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.07;
+    --input: 0 0% 100% / 0.09;
+    --ring: 172 84% 37%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-abyss text-ice font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(15, 174, 154, 0.80);
+    color: #080d0e;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080d0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #182224;
+    border-radius: 8px;
+    border: 2px solid #080d0e;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0fae9a55;
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-deep {
+    background: linear-gradient(150deg, rgba(22, 34, 36, 0.72), rgba(8, 17, 18, 0.55));
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .text-gradient {
+    /* Fallback — always readable even if bg-clip:text fails */
+    color: #39D5C7;
+    background: linear-gradient(100deg, #e9f4f2 10%, #43d4c7 45%, #0fae9a 70%, #e9f4f2 95%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+    color: transparent;
+  }
+
+  .text-outline-teal {
+    -webkit-text-stroke: 1px rgba(57, 213, 199, 0.55);
+    color: transparent;
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-widest2 text-teal-soft;
+  }
+
+  .kicker::before {
+    content: "";
+    @apply block h-px w-10 bg-gradient-to-r from-transparent to-teal;
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+    height: 1px;
+  }
+
+  .card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 48%, transparent 62%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .card-sheen:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* ── Ambient background light blobs ── */
+  .ambient-blob {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  @keyframes ambient-a {
+    0%   { transform: translate(0%, 0%) scale(1.00); }
+    33%  { transform: translate(2.5%, -1.8%) scale(1.03); }
+    66%  { transform: translate(-1.5%, 2%) scale(1.02); }
+    100% { transform: translate(1.8%, -1%) scale(1.04); }
+  }
+
+  @keyframes ambient-b {
+    0%   { transform: translate(0%, 0%) scale(1.00); }
+    40%  { transform: translate(-2%, 1.5%) scale(1.02); }
+    80%  { transform: translate(1.5%, -2%) scale(1.04); }
+    100% { transform: translate(-1%, 1%) scale(1.01); }
+  }
+
+  @keyframes ambient-c {
+    0%   { transform: translate(0%, 0%) scale(1.00); }
+    25%  { transform: translate(1.5%, 2%) scale(1.02); }
+    75%  { transform: translate(-2%, -1.5%) scale(1.05); }
+    100% { transform: translate(1%, 1.5%) scale(1.02); }
+  }
+}
+
+@layer utilities {
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .clip-inset-full {
+    clip-path: inset(0 0 0 0);
+  }
+}
