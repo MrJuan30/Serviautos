@@ -24,14 +24,14 @@ export default function About() {
   const parallaxY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"])
 
   return (
-    <section id="nosotros" className="relative overflow-hidden pb-16 pt-10 md:pb-20 md:pt-14">
+    <section id="nosotros" className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-10 md:pb-20 md:pt-14">
       {/* Ghost typography */}
       <div aria-hidden className="pointer-events-none absolute -top-6 right-0 select-none font-display text-[22vw] leading-none text-white/[0.05]">
         職人
       </div>
 
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
           {/* Text column */}
           <div className="flex flex-col justify-center">
             <SectionHeading
@@ -41,19 +41,19 @@ export default function About() {
               description="En Serviautos L.D no reparamos carros: restauramos la relación entre tú y tu máquina. Somos un taller de latonería y pintura en Bogotá con disciplina japonesa, tecnología de cabina europea y una sola regla — nada sale de aquí hasta estar perfecto."
             />
 
-            <FadeUp delay={0.3} className="mt-10">
-              <blockquote className="border-l-2 border-teal pl-6 font-display text-2xl leading-snug tracking-wide text-ice/90 md:text-3xl">
-                “La perfección no es un detalle más.
-                <span className="text-teal-soft"> Es el punto de partida.”</span>
+            <FadeUp delay={0.3} className="mt-6 sm:mt-10">
+              <blockquote className="border-l-2 border-teal pl-4 sm:pl-6 font-display text-lg sm:text-2xl leading-snug tracking-wide text-ice/90 md:text-3xl">
+                "La perfección no es un detalle más.
+                <span className="text-teal-soft"> Es el punto de partida."</span>
               </blockquote>
             </FadeUp>
 
-            <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/8">
+            <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/8">
               {STATS.map((s, i) => (
                 <FadeUp key={s.label} delay={0.1 + i * 0.08} className="h-full">
-                  <div className="flex h-full flex-col gap-1 bg-deep p-6 transition-colors duration-500 hover:bg-surface">
-                    <span className="font-display text-4xl text-teal-soft md:text-5xl">{s.value}</span>
-                    <span className="text-xs uppercase tracking-[0.18em] text-mist">{s.label}</span>
+                  <div className="flex h-full flex-col gap-1 bg-deep p-4 sm:p-6 transition-colors duration-500 hover:bg-surface">
+                    <span className="font-display text-3xl sm:text-4xl text-teal-soft md:text-5xl">{s.value}</span>
+                    <span className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-mist">{s.label}</span>
                   </div>
                 </FadeUp>
               ))}
@@ -71,7 +71,7 @@ export default function About() {
               />
               <motion.div
                 style={{ y: parallaxY }}
-                className="absolute -bottom-10 -left-4 w-52 overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] md:-left-10 md:w-64"
+                className="absolute -bottom-6 left-2 w-28 overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] xs:left-0 xs:w-36 sm:-left-6 sm:w-52 md:-left-10 md:w-64"
               >
                 <img
                   src="/images/bmw-m4-gasstation.jpg"
@@ -82,10 +82,10 @@ export default function About() {
                 />
               </motion.div>
 
-              <FadeUp delay={0.5} className="absolute -right-3 top-6 md:-right-6">
-                <div className="glass rounded-2xl px-5 py-4 text-center shadow-glow">
-                  <div className="font-display text-4xl text-teal-soft">100%</div>
-                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-mist">
+              <FadeUp delay={0.5} className="absolute right-1 top-4 xs:right-0 sm:-right-3 md:-right-6">
+                <div className="glass rounded-2xl px-4 py-3 sm:px-5 sm:py-4 text-center shadow-glow">
+                  <div className="font-display text-3xl sm:text-4xl text-teal-soft">100%</div>
+                  <div className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.22em] text-mist">
                     Acabado
                     <br />
                     garantizado
@@ -97,7 +97,7 @@ export default function About() {
         </div>
 
         {/* Pillars */}
-        <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 sm:mt-20 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PILLARS.map((p, i) => (
             <FadeUp key={p.title} delay={i * 0.09} className="h-full">
               <div className="group card-sheen relative h-full overflow-hidden rounded-2xl border border-white/8 bg-gradient-to-b from-surface to-deep p-7 transition-all duration-500 hover:-translate-y-2 hover:border-teal/30 hover:shadow-glow">
@@ -111,10 +111,10 @@ export default function About() {
           ))}
         </div>
 
-        <div className="mt-24 text-center md:mt-32">
+        <div className="mt-12 sm:mt-24 text-center md:mt-32">
           <SplitReveal
             text="Donde la máquina vuelve a nacer"
-            className="font-display text-4xl tracking-wide text-ice/85 md:text-6xl"
+            className="font-display text-2xl sm:text-4xl tracking-wide text-ice/85 md:text-6xl"
           />
           <div className="hairline mx-auto mt-10 w-2/3" />
         </div>

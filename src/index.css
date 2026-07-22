@@ -57,6 +57,34 @@
   body {
     @apply bg-abyss text-ice font-sans antialiased;
     overflow-x: clip;
+    /* Smooth touch scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Better tap targets on mobile */
+  @media (pointer: coarse) {
+    button, a {
+      min-height: 40px;
+    }
+    /* Disable hover effects on touch */
+    .card-sheen:hover::after {
+      transform: translateX(-120%);
+    }
+  }
+
+  /* Prevent text overflow on very small screens */
+  h1, h2, h3 {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  /* Hide scrollbar on mobile carousel-like containers */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 
   ::selection {

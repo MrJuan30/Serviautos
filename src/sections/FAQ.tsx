@@ -6,9 +6,9 @@ import { FAQS, BUSINESS } from "@/lib/data"
 
 export default function FAQ() {
   return (
-    <section id="faq" className="relative py-20 md:py-28">
+    <section id="faq" className="relative py-12 sm:py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+        <div className="grid gap-10 sm:gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div>
             <SectionHeading
               kicker="Preguntas frecuentes"

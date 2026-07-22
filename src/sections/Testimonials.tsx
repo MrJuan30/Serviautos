@@ -5,7 +5,7 @@ import { TESTIMONIALS } from "@/lib/data"
 
 function TestimonialCard({ t }: { t: (typeof TESTIMONIALS)[number] }) {
   return (
-    <article className="glass card-sheen relative w-[340px] shrink-0 rounded-2xl p-7 transition-transform duration-500 hover:-translate-y-1.5 sm:w-[400px]">
+    <article className="glass card-sheen relative w-[270px] shrink-0 rounded-2xl p-5 sm:p-7 transition-transform duration-500 hover:-translate-y-1.5 xs:w-[310px] sm:w-[400px]">
       <Quote className="absolute right-6 top-6 h-8 w-8 text-teal/20" fill="currentColor" />
       <div className="flex gap-1">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -31,7 +31,7 @@ export default function Testimonials() {
   const rowB = TESTIMONIALS.slice(3)
 
   return (
-    <section id="testimonios" className="relative overflow-hidden py-28 md:py-36">
+    <section id="testimonios" className="relative overflow-hidden py-16 sm:py-24 md:py-36">
       <div
         aria-hidden
         className="pointer-events-none absolute right-[-8%] top-0 h-[420px] w-[520px] rounded-full opacity-[0.05] blur-[120px]"

@@ -15,7 +15,7 @@ export default function Portfolio() {
   const items = filter === "Todos" ? PORTFOLIO : PORTFOLIO.filter((p) => p.category === filter)
 
   return (
-    <section id="portafolio" className="relative py-28 md:py-40">
+    <section id="portafolio" className="relative py-16 sm:py-24 md:py-40">
       <div aria-hidden className="pointer-events-none absolute -left-10 top-40 select-none font-display text-[20vw] leading-none text-white/[0.025]">
         完璧
       </div>
@@ -30,14 +30,14 @@ export default function Portfolio() {
         />
 
         {/* Filters */}
-        <FadeUp delay={0.2} className="mt-10 flex flex-wrap justify-center gap-2.5">
+        <FadeUp delay={0.2} className="mt-8 sm:mt-10 flex flex-wrap justify-center gap-2">
           {PORTFOLIO_CATEGORIES.map((cat) => {
             const active = filter === cat
             return (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`relative rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors duration-300 ${
+                className={`relative rounded-full px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-[0.16em] transition-colors duration-300 ${
                   active ? "text-abyss" : "border border-white/10 text-mist hover:border-teal/40 hover:text-ice"
                 }`}
               >
@@ -55,7 +55,7 @@ export default function Portfolio() {
         </FadeUp>
 
         {/* Masonry */}
-        <motion.div layout className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3 [column-fill:_balance]">
+        <motion.div layout className="mt-10 sm:mt-14 columns-1 gap-4 sm:gap-5 sm:columns-2 lg:columns-3 [column-fill:_balance]">
           <AnimatePresence mode="popLayout">
             {items.map((item) => (
               <motion.figure
@@ -127,10 +127,10 @@ export default function Portfolio() {
               animate={{ scale: 1, y: 0, filter: "blur(0px)" }}
               exit={{ scale: 0.92, y: 30, filter: "blur(8px)" }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="relative max-h-[86vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/12"
+              className="relative max-h-[95vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/12"
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={lightbox.src} alt={lightbox.title} className="max-h-[74vh] w-full object-cover" />
+              <img src={lightbox.src} alt={lightbox.title} className="max-h-[70vh] w-full object-cover" />
               <div className="flex items-center justify-between gap-4 bg-surface px-6 py-4">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-teal-soft">{lightbox.category}</span>

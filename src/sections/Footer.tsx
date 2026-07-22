@@ -11,8 +11,8 @@ export default function Footer() {
 
   return (
     <footer id="contacto" className="relative border-t border-white/6 bg-deep/80">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 md:px-8 md:py-20">
+        <div className="grid gap-10 sm:gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">

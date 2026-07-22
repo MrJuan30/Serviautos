@@ -38,7 +38,7 @@ function ServiceCard({ service, index }: { service: (typeof SERVICES)[number]; i
   const wide = index === 1 || index === 2
 
   return (
-    <FadeUp delay={(index % 3) * 0.08} className={wide ? "md:col-span-2 h-full" : "h-full"}>
+    <FadeUp delay={(index % 3) * 0.08} className={wide ? "md:col-span-2 lg:col-span-2 h-full" : "h-full"}>
       <div
         ref={ref}
         onMouseMove={onMove}
@@ -64,7 +64,7 @@ function ServiceCard({ service, index }: { service: (typeof SERVICES)[number]; i
           <Icon className="h-6 w-6" />
         </div>
 
-        <h3 className="font-display text-3xl tracking-wider text-ice md:text-4xl">{service.title}</h3>
+        <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-ice md:text-4xl">{service.title}</h3>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-mist">{service.description}</p>
 
         <ul className="mt-6 flex flex-wrap gap-2">
@@ -84,7 +84,7 @@ function ServiceCard({ service, index }: { service: (typeof SERVICES)[number]; i
 
 export default function Services() {
   return (
-    <section id="servicios" className="relative py-16 md:py-24">
+    <section id="servicios" className="relative py-12 sm:py-16 md:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full opacity-[0.04] blur-[140px]"
@@ -101,7 +101,7 @@ export default function Services() {
           <FadeUp delay={0.3}>
             <button
               onClick={() => scrollToSection("#agenda")}
-              className="group flex shrink-0 items-center gap-3 rounded-full border border-white/12 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ice transition-all duration-300 hover:border-teal-soft/60 hover:bg-teal/10"
+              className="group flex w-full sm:w-auto shrink-0 items-center justify-center gap-3 rounded-full border border-white/12 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ice transition-all duration-300 hover:border-teal-soft/60 hover:bg-teal/10"
             >
               Cotizar mi servicio
               <ArrowUpRight className="h-4 w-4 text-teal-soft transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -109,7 +109,7 @@ export default function Services() {
           </FadeUp>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 sm:mt-14 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <ServiceCard key={s.id} service={s} index={i} />
           ))}

@@ -87,7 +87,7 @@ export default function Booking() {
   }
 
   return (
-    <section id="agenda" className="relative overflow-hidden py-20 md:py-28">
+    <section id="agenda" className="relative overflow-hidden py-14 sm:py-20 md:py-28">
       <div
         aria-hidden
         className="pointer-events-none absolute left-[-15%] bottom-0 h-[520px] w-[620px] rounded-full opacity-[0.06] blur-[130px]"
@@ -103,10 +103,10 @@ export default function Booking() {
           align="center"
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-[1fr_1.25fr]">
+        <div className="mt-8 sm:mt-10 lg:mt-16 grid gap-5 lg:grid-cols-[1fr_1.25fr]">
           {/* Calendar column */}
           <FadeUp className="h-full">
-            <div className="glass-deep flex h-full flex-col rounded-3xl p-6 md:p-8">
+            <div className="glass-deep flex h-full flex-col rounded-3xl p-5 sm:p-6 md:p-8">
               <div className="mb-5 flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal/15 text-teal-soft">
                   <CalendarCheck className="h-5 w-5" />
@@ -117,7 +117,7 @@ export default function Booking() {
                 </div>
               </div>
 
-              <div className="flex justify-center rounded-2xl border border-white/8 bg-abyss/40 p-3">
+              <div className="flex justify-center overflow-x-auto rounded-2xl border border-white/8 bg-abyss/40 p-2 sm:p-3">
                 <Calendar
                   mode="single"
                   selected={fecha}
@@ -137,7 +137,7 @@ export default function Booking() {
                 <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-mist">
                   <Clock className="h-3.5 w-3.5 text-teal-soft" /> Hora de tu visita
                 </div>
-                <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
+                <div className="grid grid-cols-3 gap-1.5 xs:grid-cols-4 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
                   {TIME_SLOTS.map((t) => {
                     const active = hora === t
                     return (
@@ -165,7 +165,7 @@ export default function Booking() {
           <FadeUp delay={0.12} className="h-full">
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="glass-deep relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl p-6 md:p-8"
+              className="glass-deep relative flex h-full flex-col gap-4 sm:gap-5 overflow-hidden rounded-3xl p-5 sm:p-6 md:p-8"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Nombre completo" error={errors.nombre?.message}>
@@ -239,7 +239,7 @@ export default function Booking() {
                 </div>
               </Field>
 
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div className="mt-auto flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-4 pt-2">
                 <p className="flex items-center gap-2 text-xs text-mist">
                   <Car className="h-4 w-4 text-teal-soft" />
                   Confirmamos tu cita por WhatsApp en minutos.
@@ -247,7 +247,7 @@ export default function Booking() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-teal to-teal-soft px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-abyss shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110 disabled:opacity-60"
+                  className="group flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-gradient-to-r from-teal to-teal-soft px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-abyss shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110 disabled:opacity-60"
                 >
                   Confirmar cita
                   <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

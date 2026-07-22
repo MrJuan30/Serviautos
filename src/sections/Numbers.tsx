@@ -28,13 +28,13 @@ function Counter({ value, suffix, label, index }: { value: number; suffix: strin
   }, [inView, value, index])
 
   return (
-    <div ref={ref} className="group relative flex flex-col items-center gap-3 py-10 text-center">
-      <span className="font-display text-7xl leading-none tracking-wide text-ice transition-colors duration-500 group-hover:text-teal-soft md:text-8xl">
+    <div ref={ref} className="group relative flex flex-col items-center gap-1.5 sm:gap-3 py-6 sm:py-10 text-center px-2">
+      <span className="font-display text-4xl sm:text-6xl md:text-7xl leading-none tracking-wide text-ice transition-colors duration-500 group-hover:text-teal-soft">
         {display.toLocaleString("es-CO")}
         <span className="text-teal-soft">{suffix}</span>
       </span>
-      <span className="text-[11px] font-bold uppercase tracking-[0.26em] text-mist">{label}</span>
-      <span className="h-px w-10 bg-gradient-to-r from-transparent via-teal to-transparent opacity-60 transition-all duration-500 group-hover:w-20 group-hover:opacity-100" />
+      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-mist">{label}</span>
+      <span className="h-px w-8 sm:w-10 bg-gradient-to-r from-transparent via-teal to-transparent opacity-60 transition-all duration-500 group-hover:w-20 group-hover:opacity-100" />
     </div>
   )
 }

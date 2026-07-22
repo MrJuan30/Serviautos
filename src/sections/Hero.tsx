@@ -111,7 +111,7 @@ export default function Hero({ started }: { started: boolean }) {
   })
 
   return (
-    <section ref={sectionRef} id="inicio" className="relative h-[100svh] min-h-[640px] overflow-hidden">
+    <section ref={sectionRef} id="inicio" className="relative h-[100svh] min-h-[580px] overflow-hidden">
       {/* ── Video background ── */}
       <motion.div className="absolute inset-[-3%]" style={{ scale: videoScale, x: bgX }}>
         <video
@@ -157,38 +157,38 @@ export default function Hero({ started }: { started: boolean }) {
       {/* ── Content ── */}
       <motion.div
         style={{ opacity: contentOpacity, y: contentY }}
-        className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-20 md:px-8"
+        className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-20 sm:px-5 sm:pb-24 md:px-8"
       >
         <div className="grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
-          <motion.div style={{ x: headlineX, y: headlineY }}>
+          <motion.div style={{ x: headlineX, y: headlineY }} className="w-full">
             {/* Eyebrow — blurred pill only where text is */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={started ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
-              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-abyss/25 px-4 py-2 backdrop-blur-xl"
+              className="mb-5 sm:mb-7 inline-flex items-center gap-2 rounded-full border border-white/12 bg-abyss/25 px-3 py-1.5 sm:px-4 sm:py-2 backdrop-blur-xl"
             >
-              <span className="relative flex h-2 w-2">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-soft opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-ice/90">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.28em] text-ice/90">
                 Bogotá · Taller de alto nivel
               </span>
             </motion.div>
 
             <h1 className="font-display leading-[0.9] tracking-wide text-ice">
-              <span className="block overflow-hidden pb-1 text-[clamp(3.4rem,9.5vw,8.5rem)]">
+              <span className="block overflow-hidden pb-1 text-[clamp(2.2rem,9.5vw,8.5rem)]">
                 <motion.span className="block" {...reveal(0.28)}>
                   DEVOLVEMOS
                 </motion.span>
               </span>
-              <span className="block overflow-hidden pb-1 text-[clamp(3.4rem,9.5vw,8.5rem)]">
+              <span className="block overflow-hidden pb-1 text-[clamp(2.2rem,9.5vw,8.5rem)]">
                 <motion.span className="block" {...reveal(0.42)}>
                   <span className="text-gradient animate-shine">LA PERFECCIÓN</span>
                 </motion.span>
               </span>
-              <span className="block overflow-hidden pb-2 text-[clamp(3.4rem,9.5vw,8.5rem)]">
+              <span className="block overflow-hidden pb-2 text-[clamp(2.2rem,9.5vw,8.5rem)]">
                 <motion.span className="block" {...reveal(0.56)}>
                   A TU AUTO<span className="text-teal-soft">.</span>
                 </motion.span>
@@ -199,7 +199,7 @@ export default function Hero({ started }: { started: boolean }) {
               initial={{ opacity: 0, y: 22, filter: "blur(6px)" }}
               animate={started ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
               transition={{ duration: 0.9, delay: 0.78, ease: EASE }}
-              className="mt-6 max-w-lg text-base leading-relaxed text-ice/85 md:text-lg"
+              className="mt-4 sm:mt-6 max-w-lg text-sm sm:text-base leading-relaxed text-ice/85 md:text-lg"
             >
               Latonería y pintura de precisión japonesa en el corazón de Bogotá.
               Cada panel, cada capa, cada reflejo — como el día que nació tu máquina.
@@ -209,23 +209,23 @@ export default function Hero({ started }: { started: boolean }) {
               initial={{ opacity: 0, y: 22 }}
               animate={started ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, delay: 0.92, ease: EASE }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+              className="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
             >
               <MagneticButton>
                 <button
                   onClick={() => scrollToSection("#agenda")}
-                  className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-teal to-teal-soft px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-abyss shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110"
+                  className="group flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-gradient-to-r from-teal to-teal-soft px-7 py-3.5 sm:px-8 sm:py-4 text-sm font-bold uppercase tracking-[0.14em] text-abyss shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:brightness-110"
                 >
-                  <CalendarCheck className="h-4.5 w-4.5 transition-transform duration-300 group-hover:-rotate-6" />
+                  <CalendarCheck className="h-4 w-4 sm:h-4.5 sm:w-4.5 transition-transform duration-300 group-hover:-rotate-6" />
                   Agendar valoración
                 </button>
               </MagneticButton>
               <MagneticButton>
                 <button
                   onClick={() => scrollToSection("#portafolio")}
-                  className="group flex items-center gap-3 rounded-full border border-white/15 bg-abyss/25 px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-ice backdrop-blur-xl transition-all duration-300 hover:border-teal-soft/50 hover:bg-abyss/40"
+                  className="group flex w-full sm:w-auto items-center justify-center gap-3 rounded-full border border-white/15 bg-abyss/25 px-7 py-3.5 sm:px-8 sm:py-4 text-sm font-bold uppercase tracking-[0.14em] text-ice backdrop-blur-xl transition-all duration-300 hover:border-teal-soft/50 hover:bg-abyss/40"
                 >
-                  <Eye className="h-4.5 w-4.5 text-teal-soft" />
+                  <Eye className="h-4 w-4 sm:h-4.5 sm:w-4.5 text-teal-soft" />
                   Ver trabajos
                 </button>
               </MagneticButton>

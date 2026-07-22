@@ -134,7 +134,7 @@ function JobCard({ job, index }: { job: Job; index: number }) {
 
 export default function PastJobs() {
   return (
-    <section id="trabajos" className="relative py-20 md:py-28">
+    <section id="trabajos" className="relative py-14 sm:py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
           kicker="Registro del taller"
@@ -142,7 +142,7 @@ export default function PastJobs() {
           accent="antes / después"
           description="Arrastra el control sobre cada imagen y comprueba la diferencia. Así documentamos cada proyecto que pasa por nuestras manos."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 sm:mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {JOBS.map((job, i) => (
             <JobCard key={job.id} job={job} index={i} />
           ))}
